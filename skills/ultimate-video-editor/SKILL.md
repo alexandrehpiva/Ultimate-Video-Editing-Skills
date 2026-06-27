@@ -12,7 +12,7 @@ description: >
 license: MIT
 metadata:
   author: Raj Bharti (github.com/Rajbharti06)
-  version: "2.0.0"
+  version: "3.0.0"
   tags: "video-editing, color-grading, animation, motion-design, sound-design, compositing, god-level"
   sources: "video-use, hyperframes, motion-design-skill, motion-skills, claude-code-video-toolkit, monet, ai-video-editing-skill, AnimateAnything, I2VEdit"
 ---
@@ -40,9 +40,16 @@ This skill activates for ANY request involving:
 1. Editing raw footage? → Parts 1-3 (Mindset, Narrative, Cuts)
 2. Color work? → Part 5 + `color-science/color-grading-master.md`
 3. Animation/motion? → Part 8 + `references/motion-design.md`
-4. Sound work? → Part 6
-5. Subtitles? → Part 7 + `ffmpeg-recipes/subtitles.md`
-6. Full production? → Part 12 (Pro Workflow) → route to each part
+4. Sound work? → Part 6 + `sound-design/sfx-guide.md` + `sound-design/audio-mixing.md`
+5. Subtitles/captions? → Part 7 + `automation/auto-captions.md`
+6. Pro effects (glow, velocity, flash)? → `ffmpeg-recipes/pro-effects.md`
+7. Text overlays & typography? → `ffmpeg-recipes/text-overlays.md`
+8. Beat-synced editing? → `automation/beat-sync.md`
+9. Batch processing? → `automation/batch-pipeline.md`
+10. Social media optimization? → `social-media/viral-editing.md` + `social-media/platform-specs.md`
+11. Programmatic video? → `programmatic/remotion-guide.md` + `programmatic/moviepy-guide.md`
+12. AI-powered workflow? → `ai-tools/ai-workflow.md`
+13. Full production? → Part 12 (Pro Workflow) → route to each part
 
 ---
 
@@ -567,10 +574,20 @@ When the task requires a specific technology:
 | Need | Tool | Skill Reference |
 |------|------|----------------|
 | Raw video processing | FFmpeg | This skill + `ffmpeg-recipes/` |
-| React-based video | Remotion | [remotion.dev](https://remotion.dev) |
+| Pro effects (glow, velocity, flash) | FFmpeg | `ffmpeg-recipes/pro-effects.md` |
+| Text overlays & typography | FFmpeg | `ffmpeg-recipes/text-overlays.md` |
+| Sound design & SFX | FFmpeg | `sound-design/sfx-guide.md` |
+| Audio mixing & loudness | FFmpeg | `sound-design/audio-mixing.md` |
+| Beat-synced editing | Python + FFmpeg | `automation/beat-sync.md` |
+| Auto captions (Whisper) | Python + FFmpeg | `automation/auto-captions.md` |
+| Batch video processing | Python + FFmpeg | `automation/batch-pipeline.md` |
+| Social media viral edits | Strategy + FFmpeg | `social-media/viral-editing.md` |
+| Platform export specs | FFmpeg | `social-media/platform-specs.md` |
+| React-based video | Remotion | `programmatic/remotion-guide.md` |
+| Python editing | MoviePy | `programmatic/moviepy-guide.md` |
+| AI-powered workflow | Multi-tool | `ai-tools/ai-workflow.md` |
 | HTML-to-video | HyperFrames | [hyperframes](https://github.com/heygen-com/hyperframes) |
 | Math animations | Manim | [manim.community](https://manim.community) |
-| Python editing | MoviePy | [moviepy docs](https://zulko.github.io/moviepy/) |
 | AI image-to-video | AnimateAnything | [arxiv](https://arxiv.org/abs/2311.12886) |
 | AI frame propagation | I2VEdit | [i2vedit](https://i2vedit.github.io/) |
 | TTS / voice | ElevenLabs | [elevenlabs.io](https://elevenlabs.io) |

@@ -19,6 +19,15 @@ When you install this skill package and invoke `/Ultimate-Video-Editing-Skills`,
 - **Speed Ramping** — Smooth slow-mo, hyperlapses, frame interpolation
 - **Compositing** — PIP, overlays, green screen, split screen, picture-in-picture
 - **AI-Native Workflows** — Transcription-first editing, multi-modal analysis, automated vlog cutting
+- **Pro Effects** — Glow/bloom, chromatic aberration, velocity edits, white flash transitions, zoom crops
+- **Auto Captions** — Whisper-based word-level transcription with karaoke/pop-up/highlight styles
+- **Beat-Synced Editing** — Librosa/Aubio beat detection → auto-cut video segments to music rhythm
+- **Batch Processing** — Process hundreds of videos with consistent quality, multi-platform export
+- **Sound Design** — SFX layering, foley, whoosh/impact generation, audio ducking, platform-specific mixing
+- **Viral Social Media** — 2026 hook formulas, pacing rules, trending formats, engagement triggers
+- **Platform Specs** — Every export setting for Instagram, TikTok, YouTube, Twitter, LinkedIn, WhatsApp
+- **Text & Typography** — Animated drawtext, lower thirds, timers, kinetic text, image overlays
+- **Programmatic Video** — Remotion (React) + MoviePy (Python) guides for automated video creation
 - **Export** — Platform-optimized presets for YouTube, TikTok, Reels, LinkedIn, Twitter, Cinema
 
 ---
@@ -45,8 +54,11 @@ cp Ultimate-Video-Editing-Skills/commands/Ultimate-Video-Editing-Skills.md .clau
 | Tool | Required | Install |
 |------|----------|---------|
 | FFmpeg | Yes | `brew install ffmpeg` / `winget install ffmpeg` / `apt install ffmpeg` |
-| Python 3.9+ | Recommended | For Whisper/FunASR transcription |
+| Python 3.9+ | Recommended | For automation scripts (beat-sync, captions, batch processing) |
 | Node.js 18+ | Optional | For Remotion/HyperFrames programmatic video |
+| faster-whisper | Optional | `pip install faster-whisper` — auto captions with word-level timestamps |
+| librosa | Optional | `pip install librosa` — beat detection for music-synced editing |
+| moviepy | Optional | `pip install moviepy` — Python video editing automation |
 
 ---
 
@@ -75,7 +87,7 @@ The skill handles routing — it knows when to use FFmpeg filters vs. Remotion c
 ```
 skills/
   ultimate-video-editor/
-    SKILL.md                          # Master skill — READ FIRST
+    SKILL.md                          # Master skill — READ FIRST (12 parts, 600+ lines)
     references/
       advanced-techniques.md          # AI editing (AnimateAnything, I2VEdit), pro heuristics
       motion-design.md                # Disney's 12 principles, timing tables, choreography
@@ -96,10 +108,27 @@ skills/
       speed-manipulation.md           # Slow-mo, speed ramps, hyperlapse, time remapping
       export-presets.md               # Platform-optimized export commands
       subtitles.md                    # Every subtitle style with burn-in commands
+      pro-effects.md                  # ★ Glow/bloom, velocity edits, flash transitions, zoom, RGB split
+      text-overlays.md                # ★ Animated drawtext, kinetic typography, lower thirds, timers
     color-science/
       color-grading-master.md         # Film-grade color science, scopes, color theory
       lut-equivalent-filters.md       # Recreate popular LUTs in pure FFmpeg
       scene-matching.md               # Match color across shots, auto white balance
+    automation/                       # ★ NEW — Python-powered automation
+      beat-sync.md                    # ★ Librosa/Aubio beat detection → auto-cut to music
+      auto-captions.md                # ★ Whisper word-level transcription + animated caption styles
+      batch-pipeline.md               # ★ Batch process hundreds of videos with profiles
+    sound-design/                     # ★ NEW — Professional audio
+      sfx-guide.md                    # ★ SFX layering, foley, whoosh/impact, free SFX sources
+      audio-mixing.md                 # ★ Platform loudness standards, voice chains, EQ reference
+    social-media/                     # ★ NEW — Viral content strategy
+      viral-editing.md                # ★ 2026 hooks, pacing, trending formats, engagement triggers
+      platform-specs.md               # ★ Every platform's specs + FFmpeg export presets
+    programmatic/                     # ★ NEW — Code-based video
+      remotion-guide.md               # ★ React video generation, components, rendering
+      moviepy-guide.md                # ★ Python video automation, batch processing, composition
+    ai-tools/                         # ★ NEW — AI workflow
+      ai-workflow.md                  # ★ AI editing pipeline, scene detection, multi-platform export
 commands/
   Ultimate-Video-Editing-Skills.md    # The slash command entry point
 ```
