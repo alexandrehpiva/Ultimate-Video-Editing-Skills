@@ -1,0 +1,8 @@
+# Mixkit license forbids redistributing the audio on its own: audio files stay out of git.
+# Re-download with ./fetch.sh (see CATALOG.md).
+*.mp3
+*.wav
+*.m4a
+*.flac
+previews/*
+!previews/.gitkeep

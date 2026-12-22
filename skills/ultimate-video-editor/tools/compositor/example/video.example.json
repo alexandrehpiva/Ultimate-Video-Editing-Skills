@@ -1,0 +1,28 @@
+{
+ "name": "example",
+ "fps": 30, "size": [1280, 720], "source": "work/source.mp4", "source_size": [1280, 720],
+ "accent": [255, 0, 128], "font": "/System/Library/Fonts/SFNS.ttf", "dissolve": 0.4,
+ "narration": {"dir": "work/voice", "pattern": "v{n:02d}.wav", "lead": 0.2, "gap": 0.2},
+ "open_card": {"image": "work/open.png", "duration": 2.0, "fade_in": 0.5},
+ "end_card": {"image": "work/end.png", "after_voice": 0.1, "fade": 0.5, "hold": 2.0},
+ "scenes": [
+  {"n": 1, "dissolve_in": true, "pieces": [
+     {"dur": 2.0, "s": [0, 2.0]},
+     {"dur": "rest", "s": [2.0, 2.0]}]},
+  {"n": 2, "dissolve_in": true, "pieces": [
+     {"dur": 1.5, "s": [4.0, 5.5]},
+     {"dur": "rest", "s": [6.0, "6.0+rest"]}]}
+ ],
+ "lower_thirds": [{"t": "ss(1,0.6)", "text": "1. First step"}],
+ "rings": [{"t": "ss(2,0.8)", "x": 640, "y": 360}],
+ "bars": [{"t0": "sv(1,0.5)", "t1": "sv(1,1.5)", "box": [100, 100, 700, 160]}],
+ "boxes": [{"t0": "ss(2,1.0)", "t1": "E[2]", "box": [200, 200, 900, 400]}],
+ "sfx": [{"t": "ss(2,0.8)", "kind": "click"}, {"t": "sv(1,1.5)", "kind": "ting"}],
+ "camera_start": [1.0, 640, 360],
+ "camera": [
+  {"op": "to", "t0": "sv(1,0.4)", "t1": "sv(1,1.1)", "view": [1.4, 500, 300]},
+  {"op": "to", "t0": "E[1]-0.3", "t1": "S[2]+0.2", "view": [1.0, 640, 360]}
+ ],
+ "music": {"file": "work/bed.wav", "start": 0, "lufs": -28, "duck_db": -6, "fade_in": 1, "fade_out": 2, "loop": true},
+ "loudness": {"final": -16, "tp": -1.5}
+}

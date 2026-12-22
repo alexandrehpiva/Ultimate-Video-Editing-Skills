@@ -12,7 +12,7 @@ description: >
 license: MIT
 metadata:
   author: Raj Bharti (github.com/Rajbharti06)
-  version: "3.0.0"
+  version: "3.1.0"
   tags: "video-editing, color-grading, animation, motion-design, sound-design, compositing, god-level"
   sources: "video-use, hyperframes, motion-design-skill, motion-skills, claude-code-video-toolkit, monet, ai-video-editing-skill, AnimateAnything, I2VEdit"
 ---
@@ -50,6 +50,8 @@ This skill activates for ANY request involving:
 11. Programmatic video? → `programmatic/remotion-guide.md` + `programmatic/moviepy-guide.md`
 12. AI-powered workflow? → `ai-tools/ai-workflow.md`
 13. Full production? → Part 12 (Pro Workflow) → route to each part
+14. Narrated software demo (screen recording + TTS voice + zoom/rings/titles)? → **Part 13** + `tools/compositor/README.md`
+15. Music for a video? → `assets/music/CATALOG.md` (never synthesize a bed)
 
 ---
 
@@ -564,6 +566,54 @@ ffmpeg -i input.mp4 -ss 00:00:05 -vframes 1 -q:v 2 thumbnail.jpg
 - [ ] Opening hook in first 3 seconds
 - [ ] Energy curve matches narrative arc
 - [ ] Export codec and bitrate match platform requirements
+
+---
+
+## PART 13: NARRATED SOFTWARE DEMO (screen recording + local TTS voice)
+
+Flow learned on a real job (22/12/2026). Short on purpose; details live in the linked files.
+
+### 1. One project folder, one history (mandatory)
+Everything for one video lives in ONE folder, created before the first command. Nothing important stays in a scratchpad.
+```
+<project>/
+  PROJETO.md     what it is, decisions, inputs, outputs, owner's approvals
+  HISTORICO.md   chronological log: date/time, what was done, commands, result, what the owner approved or rejected
+  video.json     the compositor project file (tools/compositor)
+  fontes/        raw video (or a link to it)
+  roteiro/       script, blocks as sent to TTS, pronunciation tests
+  voz/           voice card (voice.json + reference wav), generated and prepared blocks, anchors, pronunciation tests
+  musica/        the bed used (or its catalog ID)
+  efeitos/       cards (png + json spec), brand assets, sfx
+  scripts/       the project's own scripts (they call the skill's tools, not copies of them)
+  renders/       outputs, never overwritten: version in the name (v2 voz7 trilha2.mp4)
+  logs/
+```
+Templates: `tools/project-template/`. `HISTORICO.md` is not optional: append to it at every step (also failures, owner reactions, measurements). If a project
+exists without one, reconstruct it first. Keep previous renders: the owner compares versions.
+
+### 2. Voice: ONE voice, decided first
+Use `local-tts-ptbr` (VoxCPM2). A voice designed from a description **changes at every call**: 12 calls gave 12 voices in
+one video. Required order: 2 to 4 short candidates -> the owner picks -> save the pick as the reference voice
+(voice card) -> clone it in every block. Record pronunciation spellings in the card (acronyms must come out fluid:
+test spellings and measure internal pauses before generating everything). Details: that skill's SKILL.md and GUIDE.md.
+
+### 3. Align picture to speech
+Block = scene. Scene length = voice + lead + gap. Stretch or shrink the frozen parts, never cut action. Tie zooms,
+highlights and sounds to words with `sv()` (re-synced to a new voice by `align.py`) and to screen action with `ss()`.
+
+### 4. Compositor or ffmpeg?
+- Eased zoom/pan on keyframes, click rings, rounded highlights, lower thirds, dissolves, cards: `tools/compositor/`.
+- Cutting, concatenating, scaling, audio filters, encoding, WhatsApp export: ffmpeg (`ffmpeg-recipes/`).
+Improve the compositor in the skill (generalized, driven by `video.json`), not inside the project.
+
+### 5. Music
+Never synthesize a bed from nothing for institutional video (a synthesized pad came out as funeral organ music). Pick from
+`assets/music/CATALOG.md`; the owner's favorites are listed there. Bed about -28 LUFS, ducked under speech.
+
+### 6. The agent does not hear
+Deliver and ask the owner to listen. Measure what can be measured (loudness, true peak, internal pauses, frame mosaic,
+per-block voice pitch as a weak signal) and say what was not verified. Open and end cards follow ONE brand (the author's or the client's), never a mix; read the brand file and look at the PNG before rendering.
 
 ---
 
